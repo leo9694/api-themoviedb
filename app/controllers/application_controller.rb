@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
     before_action :connect_themoviedb
 
     def connect_themoviedb
-        Tmdb::Api.key("63ce4104c0e1e8b11f1e8bfbbd288b26")
+        Tmdb::Api.key(ENV.fetch('TMDB_API_KEY'))
         Tmdb::Movie.detail(550, language: 'it')
         Tmdb::Api.language("pt-br")
 
